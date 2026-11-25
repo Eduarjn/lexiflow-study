@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LexiFlow Study | Look up and learn English words</title>
+    <meta
+      name="description"
+      content="LexiFlow Study is a study workspace to look up English words, hear the pronunciation, read definitions and examples, and see the Portuguese translation."
+    />
+    <meta name="author" content="Eduar J Fajardo" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script type="module" src="js/main.mjs"></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/favicon.svg" alt="" width="32" height="32" />
+        <span>LexiFlow <span class="brand__accent">Study</span></span>
+      </a>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Look up a word, learn it for real</h1>
+        <p>
+          Definitions, pronunciation, examples and the Portuguese translation in
+          one place.
+        </p>
+
+        <form class="search" id="search-form" novalidate>
+          <label class="visually-hidden" for="search-input">English word</label>
+          <input
+            type="search"
+            id="search-input"
+            name="word"
+            placeholder="Search a word, e.g. journey"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn--primary">Search</button>
+        </form>
+      </section>
+
+      <!-- results are created by JavaScript (ui.mjs) -->
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; <span id="year"></span> LexiFlow Study &middot; WDD 330 final
+        project by Eduar J Fajardo
+      </p>
+      <p class="site-footer__credits">
+        Data: Free Dictionary API &middot; MyMemory Translation API
+      </p>
+    </footer>
+  </body>
+</html>

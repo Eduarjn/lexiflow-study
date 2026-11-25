@@ -1,0 +1,187 @@
+/* Components: search form, buttons, word card and status messages */
+.search {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background-color: var(--color-accent-dark);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary);
+}
+
+.btn--small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.results {
+  margin-top: 2rem;
+}
+
+/* Word card */
+.word-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  animation: card-in 0.35s ease-out;
+}
+
+.word-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.word-card__word {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.word-card__phonetic {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+}
+
+.translation {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--color-accent);
+  background-color: #f0fdfa;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.translation span {
+  font-weight: 600;
+}
+
+.meaning {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.meaning__pos {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background-color: var(--color-primary);
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  margin: 0;
+}
+
+.meaning ol {
+  padding-left: 1.25rem;
+}
+
+.meaning li {
+  margin-bottom: 0.5rem;
+}
+
+.example {
+  display: block;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.synonyms {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.word-card__source {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-top: 1rem;
+}
+
+/* Status messages (loading, empty, error) */
+.status {
+  padding: 1rem;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  color: var(--color-muted);
+  animation: card-in 0.25s ease-out;
+}
+
+.status--error {
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.loader {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-card,
+  .status,
+  .loader {
+    animation: none;
+  }
+}
