@@ -83,6 +83,10 @@ results.addEventListener('click', (event) => {
   }
 });
 
+// focus and blur events: highlight the search field while the user types
+input.addEventListener('focus', () => input.classList.add('is-focused'));
+input.addEventListener('blur', () => input.classList.remove('is-focused'));
+
 // open a word directly with index.html?word=journey
 const startWord = new URLSearchParams(window.location.search).get('word');
 if (startWord) {
