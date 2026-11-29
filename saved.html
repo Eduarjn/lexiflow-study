@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saved words and review | LexiFlow Study</title>
+    <meta
+      name="description"
+      content="Review your saved English words with a quick quiz, filter them by part of speech and track what you already know."
+    />
+    <meta name="author" content="Eduar J Fajardo" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script type="module" src="js/saved.mjs"></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/favicon.svg" alt="" width="32" height="32" />
+        <span>LexiFlow <span class="brand__accent">Study</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Search</a>
+        <a href="saved.html" aria-current="page">Saved &amp; review</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1>Saved words &amp; review</h1>
+
+      <div class="saved-layout">
+        <section class="saved-panel" aria-labelledby="list-title">
+          <h2 id="list-title">My words</h2>
+
+          <div class="filters">
+            <label>
+              Part of speech
+              <select id="filter-pos">
+                <option value="all">All</option>
+                <option value="noun">Noun</option>
+                <option value="verb">Verb</option>
+                <option value="adjective">Adjective</option>
+                <option value="adverb">Adverb</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="filter-status">
+                <option value="all">All</option>
+                <option value="new">New</option>
+                <option value="learning">Learning</option>
+                <option value="known">Known</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="saved-count" class="saved-count"></p>
+          <ul id="saved-list" class="saved-list"></ul>
+        </section>
+
+        <section class="quiz-panel" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Quiz</h2>
+          <!-- quiz cards are created by review.mjs -->
+          <div id="quiz" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; <span id="year"></span> LexiFlow Study &middot; WDD 330 final
+        project by Eduar J Fajardo
+      </p>
+      <p class="site-footer__credits">
+        Data: Free Dictionary API &middot; MyMemory Translation API
+      </p>
+    </footer>
+  </body>
+</html>

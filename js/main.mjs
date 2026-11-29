@@ -1,14 +1,20 @@
-// Entry point: connects the search form with the two APIs and the UI.
+// Entry point for index.html: connects the search form with the two APIs,
+// the UI and the saved list in localStorage.
 import { getWord, WordNotFoundError } from './dictionaryApi.mjs';
 import { translate } from './translationApi.mjs';
-import { renderStatus, renderWord } from './ui.mjs';
+import { renderStatus, renderWord, saveButtonTemplate, setFooterYear } from './ui.mjs';
+import { isSaved, saveWord, removeWord, toSavedItem } from './storage.mjs';
 
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#search-input');
 const results = document.querySelector('#results');
 
+// the word that is on the screen now, used by the Save button
+let current = null;
+
 async function searchWord(word) {
   renderStatus(results, `Looking up "${word}"…`, 'loading');
+  current = null;
 
   try {
     // run both requests at the same time; a translation error should not
@@ -17,7 +23,8 @@ async function searchWord(word) {
       getWord(word),
       translate(word).catch((err) => ({ text: '', error: err.message })),
     ]);
-    renderWord(results, entry, translation);
+    current = { entry, translation };
+    renderWord(results, entry, translation, isSaved(entry.word));
   } catch (err) {
     if (err instanceof WordNotFoundError) {
       renderStatus(results, `${err.message} Check the spelling and try again.`, 'error');
@@ -25,6 +32,22 @@ async function searchWord(word) {
       renderStatus(results, 'Something went wrong. Please check your connection and try again.', 'error');
     }
   }
+}
+
+function toggleSave(slot) {
+  if (!current) {
+    return;
+  }
+  const { entry, translation } = current;
+  const saved = isSaved(entry.word);
+
+  if (saved) {
+    removeWord(entry.word);
+  } else {
+    saveWord(toSavedItem(entry, translation.text));
+  }
+  slot.innerHTML = saveButtonTemplate(!saved);
+  slot.querySelector('button').classList.add('pop');
 }
 
 form.addEventListener('submit', (event) => {
@@ -45,14 +68,28 @@ form.addEventListener('submit', (event) => {
   searchWord(word);
 });
 
-// play the pronunciation when the Listen button is clicked
 results.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-audio]');
-  if (button) {
-    new Audio(button.dataset.audio).play();
+  // play the pronunciation
+  const audioButton = event.target.closest('[data-audio]');
+  if (audioButton) {
+    new Audio(audioButton.dataset.audio).play();
+    return;
+  }
+
+  // save or remove the word
+  const saveButton = event.target.closest('[data-save]');
+  if (saveButton) {
+    toggleSave(saveButton.parentElement);
   }
 });
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+// open a word directly with index.html?word=journey
+const startWord = new URLSearchParams(window.location.search).get('word');
+if (startWord) {
+  input.value = startWord;
+  searchWord(startWord.trim().toLowerCase());
+} else {
+  renderStatus(results, 'Your results will appear here. Try a word like "journey".');
+}
 
-renderStatus(results, 'Your results will appear here. Try a word like "journey".');
+setFooterYear();
