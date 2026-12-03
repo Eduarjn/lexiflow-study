@@ -1,7 +1,7 @@
 // Entry point for index.html: connects the search form with the two APIs,
 // the UI and the saved list in localStorage.
-import { getWord, WordNotFoundError } from './dictionaryApi.mjs';
-import { translate } from './translationApi.mjs';
+import { getWord, WordNotFoundError } from './dictionary-api.mjs';
+import { translate } from './translation-api.mjs';
 import { renderStatus, renderWord, saveButtonTemplate, setFooterYear } from './ui.mjs';
 import { isSaved, saveWord, removeWord, toSavedItem } from './storage.mjs';
 

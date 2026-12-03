@@ -26,7 +26,7 @@ WDD 330 final project by Eduarjose Nazareth Fajardo. A study workspace to look u
 index.html      search page
 saved.html      saved words and quiz
 css/  base.css, layout.css, components.css
-js/   main.mjs, saved.mjs, dictionaryApi.mjs, translationApi.mjs,
+js/   main.mjs, saved.mjs, dictionary-api.mjs, translation-api.mjs,
       ui.mjs, storage.mjs, review.mjs
 ```
 
